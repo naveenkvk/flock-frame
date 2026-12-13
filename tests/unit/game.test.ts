@@ -79,6 +79,17 @@ describe("shooting", () => {
     expect(previewShot(state).points).toBe(0);
   });
 
+  it("shutter cooldown stops a double-tap burning two frames", () => {
+    const state = playingState();
+    state.birds = [];
+    step(state, { frameTarget: null, shoot: true }, 0.016);
+    step(state, { frameTarget: null, shoot: true }, 0.016);
+    expect(state.framesLeft).toBe(11);
+    for (let i = 0; i < 25; i++) step(state, NO_INPUT, 0.016);
+    step(state, { frameTarget: null, shoot: true }, 0.016);
+    expect(state.framesLeft).toBe(10);
+  });
+
   it("a miss still consumes film", () => {
     const state = playingState();
     state.birds = [];

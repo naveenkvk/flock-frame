@@ -241,10 +241,17 @@ export function draw(
     ctx.restore();
   }
 
-  if (state.flash > 0) {
+  // Shutter feedback is an edge vignette, never a full-screen white flash
+  // (photosensitivity), and is suppressed entirely under reduced motion.
+  if (state.flash > 0 && !reducedMotion) {
     ctx.save();
-    ctx.globalAlpha = Math.min(0.75, state.flash * 4);
-    ctx.fillStyle = "#ffffff";
+    const vignette = ctx.createRadialGradient(
+      WORLD_W / 2, WORLD_H / 2, WORLD_H * 0.32,
+      WORLD_W / 2, WORLD_H / 2, WORLD_W * 0.62,
+    );
+    vignette.addColorStop(0, "rgba(255,255,255,0)");
+    vignette.addColorStop(1, `rgba(255,246,220,${Math.min(0.45, state.flash * 2.2)})`);
+    ctx.fillStyle = vignette;
     ctx.fillRect(0, 0, WORLD_W, WORLD_H);
     ctx.restore();
   }

@@ -64,6 +64,7 @@ for (const width of [390, 320]) {
     await page.getByRole("button", { name: "Start outing" }).click();
     for (let i = 0; i < 12; i++) {
       await page.getByRole("button", { name: "Take photo" }).click();
+      await page.waitForTimeout(330); // shutter cooldown is 300ms
     }
     await expect(page.locator("#overlay-results")).toBeVisible({ timeout: 10_000 });
     expect(await contained("#overlay-results")).toBe(true);

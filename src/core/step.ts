@@ -95,7 +95,8 @@ function spawnEvent(state: GameState): void {
 }
 
 function shoot(state: GameState): void {
-  if (state.framesLeft <= 0) return;
+  if (state.framesLeft <= 0 || state.shutterCooldown > 0) return;
+  state.shutterCooldown = 0.3; // a double-tap must not burn two frames
   const preview = previewShot(state);
   state.framesLeft -= 1;
   state.flash = 0.18;
@@ -136,6 +137,7 @@ export function step(state: GameState, input: Input, dt: number): void {
   state.elapsed += clampedDt;
   state.timeLeft = Math.max(0, state.timeLeft - clampedDt);
   state.flash = Math.max(0, state.flash - clampedDt);
+  state.shutterCooldown = Math.max(0, state.shutterCooldown - clampedDt);
   for (const popup of state.popups) popup.ttl -= clampedDt;
   state.popups = state.popups.filter((p) => p.ttl > 0);
 

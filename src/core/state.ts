@@ -93,6 +93,7 @@ export interface GameState {
   shots: Shot[];
   capturedSpecies: string[];
   flash: number; // seconds remaining of shutter flash
+  shutterCooldown: number; // seconds until the shutter can fire again
   popups: Popup[];
   endTimer: number; // delay before results so the last shot registers
 }
@@ -116,6 +117,7 @@ export function createGame(seed: number, mode: Mode): GameState {
     shots: [],
     capturedSpecies: [],
     flash: 0,
+    shutterCooldown: 0,
     popups: [],
     endTimer: 0,
   };
