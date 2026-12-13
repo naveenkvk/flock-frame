@@ -29,6 +29,47 @@ test("loads, starts, shoots with keyboard, and pauses", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+for (const width of [390, 320]) {
+  test(`title and results overlays stay inside the stage at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("./");
+
+    const contained = async (selector: string) =>
+      page.evaluate((sel) => {
+        const stage = document.querySelector("#stage")!.getBoundingClientRect();
+        const overlay = document.querySelector(sel)!;
+        // At 390px everything must fit outright; at 320px scrollable
+        // content is fine, but visible spill over HUD/shutter is not.
+        if (window.innerWidth >= 390 && overlay.scrollHeight > overlay.clientHeight + 1) {
+          throw new Error(`${sel} scrollH ${overlay.scrollHeight} clientH ${overlay.clientHeight} ` +
+            [...overlay.children].map((c) => `${c.id || c.className}:${Math.round(c.getBoundingClientRect().height)}`).join(" "));
+        }
+        if (overlay.scrollHeight > overlay.clientHeight + 1) {
+          const style = getComputedStyle(overlay);
+          if (style.overflowY !== "auto" && style.overflowY !== "scroll") return false;
+        }
+        const outside = [...overlay.children].filter((child) => {
+          const r = child.getBoundingClientRect();
+          return r.left < stage.left - 1 || r.right > stage.right + 1;
+        });
+        if (outside.length) {
+          console.log(sel, "outside stage:", outside.map((c) => c.id || c.className));
+          return false;
+        }
+        return true;
+      }, selector);
+
+    expect(await contained("#overlay-title")).toBe(true);
+
+    await page.getByRole("button", { name: "Start outing" }).click();
+    for (let i = 0; i < 12; i++) {
+      await page.getByRole("button", { name: "Take photo" }).click();
+    }
+    await expect(page.locator("#overlay-results")).toBeVisible({ timeout: 10_000 });
+    expect(await contained("#overlay-results")).toBe(true);
+  });
+}
+
 test("touch drag aims and shutter button shoots", async ({ page }) => {
   await page.goto("./");
   await page.getByRole("button", { name: "Daily seed" }).click();

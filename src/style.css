@@ -59,7 +59,7 @@ button:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 2px; 
 button.primary { background: var(--accent); color: #2b1a08; font-weight: 800; border-color: transparent; }
 button.primary:hover { background: var(--accent-2); }
 
-#stage { position: relative; }
+#stage { position: relative; overflow: hidden; border-radius: 16px; }
 #game {
   display: block;
   width: 100%;
@@ -82,9 +82,12 @@ button.primary:hover { background: var(--accent-2); }
   text-align: center;
   gap: 10px;
   padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: rgba(14, 24, 36, 0.55);
   border-radius: 16px;
   backdrop-filter: blur(2px);
+  overflow-y: auto;
 }
 .overlay.hidden { display: none; }
 .overlay h1 { margin: 0; font-size: clamp(38px, 7vw, 64px); letter-spacing: 0.01em; text-shadow: 0 3px 18px rgba(0,0,0,0.6); }
@@ -143,5 +146,25 @@ kbd { background: rgba(255,255,255,0.14); border-radius: 5px; padding: 1px 6px; 
 @media (max-width: 560px) {
   .hud-item span:last-child { font-size: 19px; }
   #hud { gap: 12px; padding: 6px 12px; }
-  .overlay { gap: 7px; padding: 12px; }
+  /* The 16:9 stage is short on phones, so keep overlays compact and
+     contained inside it instead of spilling over the HUD/shutter. */
+  .overlay { gap: 4px; padding: 8px 12px; justify-content: flex-start; }
+  .overlay h1 { font-size: 28px; }
+  .overlay h2 { font-size: 19px; }
+  .tagline { font-size: 12.5px; line-height: 1.3; }
+  .howto { font-size: 11.5px; }
+  .overlay button { min-height: 40px; padding: 8px 14px; }
+  .best { font-size: 13px; min-height: 0; }
+  .results-score { font-size: 20px; }
+  .results-medal { font-size: 12px; min-height: 0; }
+  #results-journal {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    max-width: 100%;
+    gap: 4px;
+    margin: 0;
+    padding-bottom: 2px;
+  }
+  #results-journal li { font-size: 11px; padding: 2px 7px; white-space: nowrap; }
 }
