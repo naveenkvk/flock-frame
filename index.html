@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Flock Frame — a 90-second golden-hour bird photography game. Frame multi-species shots before the light fades." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%232e4a7a'/%3E%3Ccircle cx='68' cy='34' r='14' fill='%23ffe3a3'/%3E%3Cpath d='M18 62 Q38 44 52 58 Q66 44 84 60 Q66 66 52 64 Q36 68 18 62Z' fill='%23f2a65a'/%3E%3C/svg%3E" />
+    <title>Flock Frame — golden-hour bird photography game</title>
+  </head>
+  <body>
+    <main id="app">
+      <header id="hud" aria-label="Game status">
+        <div class="hud-item"><span class="hud-label">Score</span><span id="hud-score">0</span></div>
+        <div class="hud-item"><span class="hud-label">Light</span><span id="hud-time">90</span></div>
+        <div class="hud-item"><span class="hud-label">Frames</span><span id="hud-frames">12</span></div>
+        <div class="hud-actions">
+          <button id="btn-pause" type="button" aria-label="Pause game">⏸</button>
+          <button id="btn-sound" type="button" aria-label="Toggle sound">🔊</button>
+        </div>
+      </header>
+
+      <section id="stage">
+        <canvas id="game" width="960" height="540" aria-label="Flock Frame playfield. Drag to aim the viewfinder, then press the shutter button or Space to take a photo."></canvas>
+
+        <div id="overlay-title" class="overlay">
+          <h1>Flock Frame</h1>
+          <p class="tagline">Golden hour, twelve frames, ninety seconds of light.<br />
+          Line up different species inside your viewfinder — combos score big.</p>
+          <p class="howto">Drag to aim · shutter button, click, or <kbd>Space</kbd> to shoot · arrows/WASD work too</p>
+          <div class="overlay-buttons">
+            <button id="btn-start" type="button" class="primary">Start outing</button>
+            <button id="btn-daily" type="button">Daily seed</button>
+          </div>
+          <p id="title-best" class="best"></p>
+        </div>
+
+        <div id="overlay-pause" class="overlay hidden">
+          <h2>Paused</h2>
+          <div class="overlay-buttons">
+            <button id="btn-resume" type="button" class="primary">Resume</button>
+            <button id="btn-restart-pause" type="button">Restart</button>
+          </div>
+        </div>
+
+        <div id="overlay-results" class="overlay hidden">
+          <h2 id="results-heading">Field journal</h2>
+          <p id="results-score" class="results-score"></p>
+          <p id="results-medal" class="results-medal"></p>
+          <ul id="results-journal" aria-label="Species photographed this outing"></ul>
+          <p id="results-best" class="best"></p>
+          <div class="overlay-buttons">
+            <button id="btn-again" type="button" class="primary">Play again</button>
+            <button id="btn-share" type="button">Copy score</button>
+          </div>
+        </div>
+      </section>
+
+      <footer id="controls">
+        <button id="btn-shutter" type="button" aria-label="Take photo">📸 Shutter</button>
+      </footer>
+      <p id="sr-status" class="sr-only" aria-live="polite"></p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
